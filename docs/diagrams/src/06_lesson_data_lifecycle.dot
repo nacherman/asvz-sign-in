@@ -1,0 +1,111 @@
+// ============================================================
+// File:        06_lesson_data_lifecycle.dot
+// Description: A single lesson's lifecycle. Top-to-bottom flow:
+//              user input → engine stages → SQL tables → fire.
+// Author:      Nils Achermann
+// ============================================================
+digraph LessonDataLifecycle {
+    rankdir = TB;
+    bgcolor = "white";
+    pad      = "0.4";
+    nodesep  = "0.35";
+    ranksep  = "0.50";
+    splines  = "spline";
+    compound = true;
+
+    graph [fontname="Helvetica", fontsize=12];
+    node  [fontname="Helvetica", fontsize=10, shape=box,
+           style="rounded,filled", fillcolor="white", color="#0F172A",
+           penwidth=1.2, margin="0.16,0.08"];
+    edge  [fontname="Helvetica", fontsize=9, color="#475569",
+           fontcolor="#475569", penwidth=1.2, arrowsize=0.85];
+
+    labelloc = "t";
+    label    = <<B>Lesson lifecycle — from URL paste to T0 fire</B><BR/><FONT POINT-SIZE="10" COLOR="#475569">Stages flow top to bottom; the SQL tables in the middle are the persistence boundary.</FONT>>;
+    fontsize = 14;
+
+    // ─── Top: user input ───────────────────────────────────
+    user [label=<<B>User</B>  paste lesson URL>,
+          shape=oval, fillcolor="#F8FAFC", color="#475569"];
+
+    // ─── Stage 1: Add-subscription (engine, UI thread) ────
+    subgraph cluster_add {
+        label    = <<B>① Add subscription</B><BR/><FONT POINT-SIZE="9">SubscriptionService.add_from_seed (UI / request thread)</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#EFF6FF";
+        color    = "#3B82F6";
+        fontcolor = "#1E3A8A";
+        margin   = 12;
+
+        node [fillcolor="#FFFFFF", color="#1D4ED8"];
+        s1_parse  [label="parse lesson id"];
+        s1_fetch  [label="LessonsClient.detail(id)"];
+        s1_filter [label="build LessonFilter\n(sport · weekday · time · facility)"];
+        s1_search [label="LessonsClient.search\n(filter, timeframe)"];
+        s1_match  [label="matching.matches(...)\n→ matched set"];
+
+        s1_parse -> s1_fetch -> s1_filter -> s1_search -> s1_match;
+    }
+
+    // ─── Stage 2: Persistence ──────────────────────────────
+    subgraph cluster_db {
+        label    = <<B>② Persist</B><BR/><FONT POINT-SIZE="9">SQLite — * column is server-only</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#F5F3FF";
+        color    = "#8B5CF6";
+        fontcolor = "#4C1D95";
+        margin   = 12;
+
+        node [fillcolor="#FFFFFF", color="#6D28D9", shape=note];
+        t_sub  [label="subscriptions\nid · user_id*\nfilter_json · timeframe_end · auto_signin"];
+        t_les  [label="lessons\nid · subscription_id · user_id*\nsport · facility · start_at\nenrollment_from · enrollment_until\nauto_signin · is_enrolled · status"];
+        t_att  [label="attempts\nlesson_id · fired_at\noutcome · http_status · duration_ms"];
+
+        { rank = same; t_sub; t_les; t_att; }
+    }
+
+    // ─── Stage 3: Scheduler ────────────────────────────────
+    subgraph cluster_sched {
+        label    = <<B>③ Schedule</B><BR/><FONT POINT-SIZE="9">SignupScheduler · daemon thread</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#FFFBEB";
+        color    = "#A16207";
+        fontcolor = "#92400E";
+        margin   = 12;
+
+        node [fillcolor="#FFFFFF", color="#A16207"];
+        sched_heap [label="heap\nmin-heap by (T0 − preheat_lead)"];
+        sched_wake [label="wake @ T0 − 60 s\nspawn SignupRunner thread"];
+
+        sched_heap -> sched_wake;
+    }
+
+    // ─── Stage 4: Runner ──────────────────────────────────
+    subgraph cluster_runner {
+        label    = <<B>④ Fire</B><BR/><FONT POINT-SIZE="9">SignupRunner · per-fire thread</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#ECFDF5";
+        color    = "#10B981";
+        fontcolor = "#065F46";
+        margin   = 12;
+
+        node [fillcolor="#FFFFFF", color="#047857"];
+        r_saml    [label="SAML refresh\n(if bearer stale)",
+                   fillcolor="#FCE7F3", color="#9D174D"];
+        r_post    [label="POST /Lessons/{id}/Enrollment"];
+        r_persist [label="classify outcome → persist"];
+
+        r_saml -> r_post -> r_persist;
+    }
+
+    // ─── Top-to-bottom flow ───────────────────────────────
+    user      -> s1_parse  [label=" UI thread "];
+    s1_match  -> t_sub     [label=" upsert ", color="#6D28D9", fontcolor="#6D28D9"];
+    s1_match  -> t_les     [label=" upsert_many ", color="#6D28D9", fontcolor="#6D28D9"];
+    t_les     -> sched_heap [label=" schedule_pending_lessons ",
+                              color="#A16207", fontcolor="#A16207"];
+    sched_wake -> r_saml   [label=" spawn ", color="#047857", fontcolor="#047857"];
+    r_persist -> t_att     [label=" insert ", color="#16A34A", fontcolor="#16A34A"];
+    r_persist -> t_les     [label=" update is_enrolled ", color="#16A34A",
+                             fontcolor="#16A34A", constraint=false];
+}

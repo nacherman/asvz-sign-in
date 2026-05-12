@@ -1,0 +1,100 @@
+// ============================================================
+// File:        01_system_overview.dot
+// Description: Top-level system map. Three-column layout:
+//              Mode A (desktop only) | ASVZ infra | Mode B (server).
+// Author:      Nils Achermann
+// ============================================================
+digraph SystemOverview {
+    rankdir = LR;
+    bgcolor = "white";
+    pad      = "0.4";
+    nodesep  = "0.35";
+    ranksep  = "1.0";
+    splines  = "spline";
+    compound = true;
+
+    graph [fontname="Helvetica", fontsize=12];
+    node  [fontname="Helvetica", fontsize=10, shape=box,
+           style="rounded,filled", fillcolor="white", color="#0F172A",
+           penwidth=1.3, margin="0.18,0.10"];
+    edge  [fontname="Helvetica", fontsize=9, color="#475569",
+           fontcolor="#475569", penwidth=1.2, arrowsize=0.85];
+
+    labelloc = "t";
+    label    = <<B>ASVZ_SIGN_IN — system overview</B><BR/><FONT POINT-SIZE="10" COLOR="#475569">A single Windows binary plus an optional self-hosted server. Both share the asvz_core engine.</FONT>>;
+    fontsize = 14;
+
+    // ─── Column 1: Mode A (all-in-one) ─────────────────────
+    subgraph cluster_allinone {
+        label    = <<B>Mode A — all-in-one</B><BR/><FONT POINT-SIZE="9">Quick personal use, no spare hardware</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#EFF6FF";
+        color    = "#3B82F6";
+        fontcolor = "#1E3A8A";
+        margin   = 14;
+
+        a_app [label=<<B>ASVZ_SIGN_IN.exe</B><BR/>PyQt6 UI + in-process scheduler>,
+               fillcolor="#FFFFFF", color="#1D4ED8"];
+        a_sel [label=<headless Selenium<BR/><FONT POINT-SIZE="9">SAML on demand</FONT>>,
+               fillcolor="#FFFFFF", color="#1D4ED8"];
+        a_db  [label=<<B>%APPDATA%</B><BR/>state.db + Windows keyring>,
+               fillcolor="#FFFFFF", color="#1D4ED8", shape=cylinder];
+
+        a_app -> a_sel [label=" bearer refresh "];
+        a_app -> a_db  [dir=both, label=" read / write "];
+    }
+
+    // ─── Column 2: ASVZ infrastructure ─────────────────────
+    subgraph cluster_asvz {
+        label    = <<B>ASVZ infrastructure</B>>;
+        style    = "rounded,filled";
+        fillcolor = "#F1F5F9";
+        color    = "#94A3B8";
+        fontcolor = "#0F172A";
+        margin   = 14;
+
+        asvz_saml [label=<<B>auth.asvz.ch</B><BR/>SwissAAI IdP>,
+                   fillcolor="#FFFFFF", color="#0F172A"];
+        asvz_api  [label=<<B>schalter.asvz.ch</B><BR/>REST API (ASP.NET / Kestrel)>,
+                   fillcolor="#FFFFFF", color="#0F172A"];
+
+        edge [style=invis];
+        asvz_saml -> asvz_api;
+    }
+
+    // ─── Column 3: Mode B (interface + server) ────────────
+    subgraph cluster_serverside {
+        label    = <<B>Mode B — interface + server</B><BR/><FONT POINT-SIZE="9">Fires at T0 even if the laptop is closed</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#ECFDF5";
+        color    = "#10B981";
+        fontcolor = "#065F46";
+        margin   = 14;
+
+        b_iface [label=<<B>ASVZ_SIGN_IN.exe</B><BR/>interface mode (UI only)>,
+                 fillcolor="#FFFFFF", color="#047857"];
+        b_caddy [label=<Caddy + Let's Encrypt<BR/><FONT POINT-SIZE="9">HTTPS terminator</FONT>>,
+                 fillcolor="#FFFFFF", color="#047857"];
+        b_serv  [label=<<B>asvz_server</B><BR/>Flask + scheduler daemon>,
+                 fillcolor="#FFFFFF", color="#047857"];
+        b_sel   [label=<headless chromium<BR/><FONT POINT-SIZE="9">SAML at T0 − 60 s</FONT>>,
+                 fillcolor="#FFFFFF", color="#047857"];
+        b_db    [label=<<B>/var/lib/asvz_server</B><BR/>state.db + server.key>,
+                 fillcolor="#FFFFFF", color="#047857", shape=cylinder];
+
+        b_iface -> b_caddy [label=" HTTPS + bearer "];
+        b_caddy -> b_serv  [label=" :5180 "];
+        b_serv  -> b_sel   [label=" at T0 − 60 s "];
+        b_serv  -> b_db    [dir=both, label=" Fernet "];
+    }
+
+    // ─── Cross-cluster edges ──────────────────────────────
+    edge [penwidth=1.4];
+    a_sel  -> asvz_saml [label=" SAML round-trip "];
+    a_app  -> asvz_api  [label=" POST /Enrollment ",
+                         color="#1D4ED8", fontcolor="#1D4ED8"];
+
+    b_sel  -> asvz_saml [dir=back, label=" SAML round-trip "];
+    b_serv -> asvz_api  [dir=back, label=" POST /Enrollment ",
+                         color="#047857", fontcolor="#047857"];
+}

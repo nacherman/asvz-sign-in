@@ -1,0 +1,132 @@
+// ============================================================
+// File:        02_fire_at_t0.dot
+// Description: Vertical timeline for the fire-at-T0 strategy.
+//              Time flows top→bottom on the left rail; events on
+//              the centre rail; retry side-cluster on the right.
+// Author:      Nils Achermann
+// ============================================================
+digraph FireAtT0 {
+    rankdir = TB;
+    bgcolor = "white";
+    pad      = "0.4";
+    nodesep  = "0.35";
+    ranksep  = "0.40";
+    splines  = "spline";
+    newrank  = true;
+
+    graph [fontname="Helvetica", fontsize=12];
+    node  [fontname="Helvetica", fontsize=10, shape=box,
+           style="rounded,filled", fillcolor="white", color="#0F172A",
+           penwidth=1.3, margin="0.18,0.10"];
+    edge  [fontname="Helvetica", fontsize=9, color="#475569",
+           fontcolor="#475569", penwidth=1.3, arrowsize=0.85];
+
+    labelloc = "t";
+    label    = <<B>fire-at-T0 — what happens when a lesson opens</B><BR/><FONT POINT-SIZE="10" COLOR="#475569">Read enrollmentFrom once, sleep on a skew-corrected local clock, fire one POST.</FONT>>;
+    fontsize = 14;
+
+    // ─── Time markers (left rail, no border) ───────────────
+    node [shape=plain, fillcolor="white", color="white", style=""];
+    t0    [label=<<FONT COLOR="#1E40AF"><B>T0 − 60 s</B></FONT>>];
+    t13   [label=<<FONT COLOR="#1E40AF"><B>T0 − 47 s</B></FONT>>];
+    t1    [label=<<FONT COLOR="#1E40AF"><B>T0 − 1 s</B></FONT>>];
+    tT0   [label=<<FONT COLOR="#16A34A"><B>T0</B></FONT>>];
+    tplus [label=<<FONT COLOR="#16A34A"><B>T0 + 2.5 ms</B></FONT>>];
+    tdone [label=<<FONT COLOR="#16A34A"><B>T0 + ~5 ms</B></FONT>>];
+
+    // ─── Centre rail: events ──────────────────────────────
+    node [shape=box, fillcolor="white", color="#0F172A",
+          style="rounded,filled", penwidth=1.3];
+
+    e1 [label="① Scheduler heap wakes\nat T0 − preheat_lead",
+        fillcolor="#DBEAFE", color="#1D4ED8"];
+    e2 [label="② Headless SAML round-trip\n(Selenium, ~13 s end-to-end)",
+        fillcolor="#FCE7F3", color="#9D174D"];
+    e3 [label="③ Warm TCP+TLS probe\nGET /Lessons/{id} (200 OK)",
+        fillcolor="#FEF3C7", color="#92400E"];
+    e4 [label="④ Sleep ends; fire POST /Enrollment\non a skew-corrected local clock",
+        fillcolor="#FFEDD5", color="#9A3412", penwidth=1.8];
+    e5 [label="⑤ Classify response\n201 / 422 / 429",
+        fillcolor="#FEF3C7", color="#92400E"];
+    e6 [label="⑥ Persist outcome\nis_enrolled=1, placeNumber, attempt row",
+        fillcolor="#DCFCE7", color="#166534"];
+
+    // ─── Force rank alignment between time and event rails ─
+    { rank = same; t0;    e1; }
+    { rank = same; t13;   e2; }
+    { rank = same; t1;    e3; }
+    { rank = same; tT0;   e4; }
+    { rank = same; tplus; e5; }
+    { rank = same; tdone; e6; }
+
+    // ─── Invisible spine on the time rail ──────────────────
+    edge [style=invis, arrowhead=none];
+    t0 -> t13 -> t1 -> tT0 -> tplus -> tdone;
+
+    // ─── Centre rail: downward edges ───────────────────────
+    edge [style=solid, arrowhead=normal, color="#475569",
+          fontcolor="#475569", penwidth=1.4];
+    e1 -> e2 [label=" bearer stale "];
+    e2 -> e3 [label=" bearer JWT in hand "];
+    e3 -> e4 [label=" sleep until enrollmentFrom "];
+    e4 -> e5 [label=" response "];
+    e5 -> e6 [label=" success ", color="#16A34A", fontcolor="#16A34A",
+              penwidth=1.6];
+
+    // ─── Right rail: retry side-cluster ────────────────────
+    subgraph cluster_retry {
+        label    = <<B>retryable outcomes</B>>;
+        style    = "rounded,filled,dashed";
+        fillcolor = "#FFFBEB";
+        color    = "#A16207";
+        fontcolor = "#92400E";
+        margin   = 12;
+
+        node [shape=box, style="rounded,filled", penwidth=1.2,
+              fillcolor="#FEF3C7", color="#A16207"];
+
+        r_yet  [label="422 NOT_YET\nlocal clock ahead\nsleep 0.5 s"];
+        r_rate [label="429 RATE_LIMITED\nsleep retry_after"];
+        r_5xx  [label="5xx RETRYABLE\nsleep 1 s"];
+
+        // Invisible vertical stack inside the cluster.
+        edge [style=invis, arrowhead=none];
+        r_yet -> r_rate -> r_5xx;
+    }
+
+    // ─── Right rail: terminal failure side-cluster ─────────
+    subgraph cluster_terminal {
+        label    = <<B>terminal failures</B>>;
+        style    = "rounded,filled,dashed";
+        fillcolor = "#FEF2F2";
+        color    = "#9F1239";
+        fontcolor = "#7F1D1D";
+        margin   = 12;
+
+        node [shape=box, style="rounded,filled", penwidth=1.2];
+
+        r_full [label="422 FULL\n(after 5-min budget)",
+                fillcolor="#FFE4E6", color="#9F1239"];
+        r_perm [label="422 NOT_ELIGIBLE\ndisable auto_signin",
+                fillcolor="#FEE2E2", color="#991B1B"];
+
+        edge [style=invis, arrowhead=none];
+        r_full -> r_perm;
+    }
+
+    // ─── Cluster placement: retry beside e5, terminal beside e6 ─
+    { rank = same; e4; r_yet; }
+    { rank = same; e6; r_full; }
+
+    // ─── Cross-rail edges (classification → side-clusters) ─
+    edge [style=dashed, arrowhead=normal, color="#A16207",
+          fontcolor="#A16207", penwidth=1.2, tailport=e];
+    e5 -> r_yet [lhead=cluster_retry, label=" retryable "];
+
+    edge [style=dashed, arrowhead=normal, color="#9F1239",
+          fontcolor="#9F1239", penwidth=1.2, tailport=e];
+    e5 -> r_full [lhead=cluster_terminal, label=" terminal "];
+
+    // Note: the retry → re-fire loop is documented in 04 (state machine)
+    // and is omitted here to keep the timeline clean.
+}

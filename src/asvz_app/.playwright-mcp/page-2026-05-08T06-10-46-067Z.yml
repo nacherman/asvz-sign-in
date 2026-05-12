@@ -1,0 +1,27 @@
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - navigation [ref=e6]:
+      - generic [ref=e7]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: https://eduid.ch/
+          - img [ref=e9]
+        - list [ref=e11]:
+          - listitem [ref=e12]:
+            - link "Hilfe" [ref=e13] [cursor=pointer]:
+              - /url: https://www.switch.ch/de/aai/help
+          - listitem [ref=e14]:
+            - button "DE" [ref=e15] [cursor=pointer]
+          - listitem
+    - generic [ref=e16]:
+      - heading "Login" [level=3] [ref=e18]
+      - generic [ref=e20]:
+        - paragraph [ref=e21]: Sie melden sich beim Dienst ASVZ Auth an.
+        - generic [ref=e22]:
+          - textbox "Suchen Sie Ihre Organisation…" [active] [ref=e23]
+          - img "drop-down list" [ref=e24] [cursor=pointer]
+  - generic [ref=e27]:
+    - heading "Vergessen Sie Passwörter, hier kommen Passkeys!" [level=5] [ref=e28]
+    - link " Mehr erfahren" [ref=e29] [cursor=pointer]:
+      - /url: https://identityblog.switch.ch/2024/01/29/switch-edu-id-launches-passwordless-login-with-passkeys/
+      - generic [ref=e30]: 
+      - text: Mehr erfahren

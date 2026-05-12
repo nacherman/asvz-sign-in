@@ -1,0 +1,58 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://asvz.ch
+        - img [ref=e7]
+      - button "Toggle navigation" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: 
+      - text:  
+  - contentinfo [ref=e11]:
+    - complementary [ref=e13]:
+      - generic [ref=e14]:
+        - heading "ASVZ-Sponsoren" [level=2] [ref=e15]
+        - generic [ref=e16]:
+          - link [ref=e18] [cursor=pointer]:
+            - /url: https://www.craftsportswear.ch
+            - generic "Craft" [ref=e19]
+          - link [ref=e22] [cursor=pointer]:
+            - /url: https://www.zkb.ch
+            - generic "Zürcher Kantonalbank" [ref=e23]
+    - complementary [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e29]:
+            - text: Akademischer Sportverband Zürich
+            - text: ETH Zürich
+            - text: 8092 Zürich
+            - link "+41 44 632 42 10" [ref=e31] [cursor=pointer]:
+              - /url: tel:+41 44 632 42 10
+            - link "info@asvz.ch" [ref=e33] [cursor=pointer]:
+              - /url: mailto:info@asvz.ch
+          - generic [ref=e35]:
+            - heading "Quicklinks" [level=5] [ref=e36]
+            - list [ref=e37]:
+              - listitem [ref=e38]:
+                - 'link "Member`s Manual" [ref=e39] [cursor=pointer]':
+                  - /url: https://asvz.ch/59666-willkommen-im-asvz
+              - listitem [ref=e40]:
+                - link "Merchandise" [ref=e41] [cursor=pointer]:
+                  - /url: https://asvz.dfshop.com/produkte/
+              - listitem [ref=e42]:
+                - link "Teilnahmeberechtigungen" [ref=e43] [cursor=pointer]:
+                  - /url: https://asvz.ch/59443-teilnahmeberechtigung
+                  - text: Teilnahme
+                  - text: berechtigungen
+          - generic [ref=e45]:
+            - heading "Information" [level=5] [ref=e46]
+            - list [ref=e47]:
+              - listitem [ref=e48]:
+                - link "AVB" [ref=e49] [cursor=pointer]:
+                  - /url: https://asvz.ch/avb
+              - listitem [ref=e50]:
+                - link "FAQ" [ref=e51] [cursor=pointer]:
+                  - /url: /tn/faq
+              - listitem [ref=e52]:
+                - link "Impressum" [ref=e53] [cursor=pointer]:
+                  - /url: /tn/impressum
+        - paragraph [ref=e56]: © Copyright ASVZ. Alle Rechte vorbehalten.

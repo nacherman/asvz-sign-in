@@ -1,0 +1,12 @@
+[     247ms] [WARNING] Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments @ https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:0
+[     247ms] [WARNING] Error
+    at B (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:3055139)
+    at B (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:3053794)
+    at get lessonIsOver (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:615544)
+    at Xe.setEnrollmentStateProperties (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:613729)
+    at Xe.setData (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:613169)
+    at Xe.loadEnrollmentData (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:646014)
+    at Xe.loadAllEnrollmentData (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:645112)
+    at Xe.ngOnChanges (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:641935)
+    at Xe.Vi (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:3662168)
+    at T1 (https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:1:3666641) @ https://schalter.asvz.ch/tn/main.d5119efb1059c972.js:0

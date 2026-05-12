@@ -1,0 +1,153 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://asvz.ch
+        - img [ref=e7]
+      - button "Toggle navigation" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: 
+      - text:  
+  - generic [ref=e64]:
+    - 'heading "Burner Games: Training" [level=1] [ref=e66]'
+    - generic [ref=e67]:
+      - generic [ref=e70]: Lektion
+      - button " Login" [ref=e73] [cursor=pointer]:
+        - generic [ref=e74]: 
+        - text: Login
+      - generic [ref=e75]: Du musst dich einloggen, bevor du dich einschreiben kannst.
+    - list [ref=e76]:
+      - generic [ref=e77] [cursor=pointer]: Angebot
+      - generic [ref=e78] [cursor=pointer]:
+        - img [ref=e79]
+        - text: TL-Tool
+    - generic [ref=e82]:
+      - generic [ref=e84]:
+        - generic [ref=e85]: Lektion
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - term [ref=e89]: Nummer
+            - definition [ref=e90]: 2026-L-731794
+          - generic [ref=e91]:
+            - term [ref=e92]: Sportart
+            - definition [ref=e93]:
+              - link "Burner Games" [ref=e94] [cursor=pointer]:
+                - /url: https://asvz.ch/burnergames
+          - generic [ref=e95]:
+            - term [ref=e96]: Titel
+            - definition [ref=e97]: Training
+          - generic [ref=e98]:
+            - term [ref=e99]: Datum/Zeit
+            - definition [ref=e100]: Mo, 18.05.2026 19:15 - 20:30
+          - generic [ref=e101]:
+            - term [ref=e102]: Anlage
+            - definition [ref=e103]:
+              - link "Winterthur Kanti Büelrain" [ref=e105] [cursor=pointer]:
+                - /url: https://asvz.ch/anlage/198525-winterthur-kanti-bueelrain
+          - generic [ref=e106]:
+            - term [ref=e107]: Raum
+            - definition [ref=e108]: Turnhalle 3
+          - generic [ref=e109]:
+            - term [ref=e110]: Ort
+            - definition [ref=e111]: Winterthur
+          - generic [ref=e112]:
+            - term [ref=e113]: Freie Plätze
+            - definition [ref=e114]:
+              - generic [ref=e115]: "20"
+          - generic [ref=e116]:
+            - term [ref=e117]: Niveau
+            - definition [ref=e118]: Alle
+          - generic [ref=e119]:
+            - term [ref=e120]: Unterrichtssprache
+            - definition [ref=e121]: Deutsch
+          - generic [ref=e122]:
+            - term [ref=e123]: Trainingsleitende
+            - definition [ref=e125]: Livio Gerber
+          - generic [ref=e126]:
+            - term [ref=e127]: Einschreibezeitraum
+            - definition [ref=e128]: So, 17.05.2026 19:15 - Mo, 18.05.2026 19:15
+          - generic [ref=e129]:
+            - term [ref=e130]: Abmeldefrist
+            - definition [ref=e131]: 18.05.2026 17:15
+          - generic [ref=e132]:
+            - term [ref=e133]: Versicherung
+            - definition [ref=e134]: Die Versicherung ist Sache der Teilnehmenden.
+      - generic [ref=e136]:
+        - generic [ref=e137]: Details
+        - generic [ref=e141]:
+          - heading "Inhalt/Programm" [level=1] [ref=e142]
+          - paragraph [ref=e143]: "\"Burner Games\" sind einfache und lustige Spiele, wie z.B. Völkerballformen und Sitzballvarianten - bestens bekannt aus der Primarschule! Als Spielertyp, der nicht nur die grossen klassischen Spielsportarten mag, liegst du hier genau richtig."
+          - heading "Voraussetzungen" [level=1] [ref=e144]
+          - paragraph [ref=e145]: Freude an lustigen, einfachen Spielen.
+          - heading "Mitbringen" [level=1] [ref=e146]
+          - list [ref=e147]:
+            - listitem [ref=e148]: Um Verletzungen vorzubeugen, empfehlen wir allen Brillenträgern das Tragen von Kontaktlinsen oder ohne Brille an den Lektionen teilzunehmen.
+            - listitem [ref=e149]: Hallenturnschuhe und Sportbekleidung.
+        - generic [ref=e153]:
+          - heading "Übergreifendes zum ASVZ-Sportbetrieb" [level=1] [ref=e154]
+          - heading "Hausordnung und Fairplay" [level=2] [ref=e155]
+          - paragraph [ref=e156]: "Der ASVZ mit seinen 71'000 aktiven Membern funktioniert nur, wenn Fairplay-Grundsätze mitgetragen und Spielregeln eingehalten werden. Nachfolgendes Verhalten hat erst eine Erinnerung, dann eine Verwarnung und beim dritten Mal eine konsequente Sperrung von acht Tagen für den gesamten ASVZ-Sportbetrieb zur Folge:"
+          - paragraph [ref=e157]:
+            - text: • Ohne gültige Einschreibung am geleiteten Sportbetrieb teilnehmen
+            - text: • Einschreiben und nicht im entsprechenden Angebot erscheinen
+          - paragraph [ref=e158]:
+            - text: Die komplette Hausordnung sowie alle Fairplay-Grundsätze und Spielregeln finden sich hier
+            - link "hier" [ref=e159] [cursor=pointer]:
+              - /url: https://asvz.ch/59414-hausordnung-und-fairplay
+            - text: (
+            - link "English" [ref=e160] [cursor=pointer]:
+              - /url: https://asvz.ch/en/node/531289
+            - text: ).
+          - heading "Member’s Manual zum ASVZ" [level=2] [ref=e161]
+          - paragraph [ref=e162]:
+            - link "Hier" [ref=e163] [cursor=pointer]:
+              - /url: https://asvz.ch/59666-willkommen-im-asvz
+            - text: werden die grundlegenden Informationen zum Sportbetrieb und zum Sporttreiben im ASVZ gegeben, wie bspw. Informationen zum Einschreiben und Anmelden.
+  - contentinfo [ref=e17]:
+    - complementary [ref=e19]:
+      - generic [ref=e20]:
+        - heading "ASVZ-Sponsoren" [level=2] [ref=e21]
+        - generic [ref=e22]:
+          - link [ref=e24] [cursor=pointer]:
+            - /url: https://www.craftsportswear.ch
+            - generic "Craft" [ref=e25]
+          - link [ref=e28] [cursor=pointer]:
+            - /url: https://www.zkb.ch
+            - generic "Zürcher Kantonalbank" [ref=e29]
+    - complementary [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e35]:
+            - text: Akademischer Sportverband Zürich
+            - text: ETH Zürich
+            - text: 8092 Zürich
+            - link "+41 44 632 42 10" [ref=e37] [cursor=pointer]:
+              - /url: tel:+41 44 632 42 10
+            - link "info@asvz.ch" [ref=e39] [cursor=pointer]:
+              - /url: mailto:info@asvz.ch
+          - generic [ref=e41]:
+            - heading "Quicklinks" [level=5] [ref=e42]
+            - list [ref=e43]:
+              - listitem [ref=e44]:
+                - 'link "Member`s Manual" [ref=e45] [cursor=pointer]':
+                  - /url: https://asvz.ch/59666-willkommen-im-asvz
+              - listitem [ref=e46]:
+                - link "Merchandise" [ref=e47] [cursor=pointer]:
+                  - /url: https://asvz.dfshop.com/produkte/
+              - listitem [ref=e48]:
+                - link "Teilnahmeberechtigungen" [ref=e49] [cursor=pointer]:
+                  - /url: https://asvz.ch/59443-teilnahmeberechtigung
+                  - text: Teilnahme
+                  - text: berechtigungen
+          - generic [ref=e51]:
+            - heading "Information" [level=5] [ref=e52]
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "AVB" [ref=e55] [cursor=pointer]:
+                  - /url: https://asvz.ch/avb
+              - listitem [ref=e56]:
+                - link "FAQ" [ref=e57] [cursor=pointer]:
+                  - /url: /tn/faq
+              - listitem [ref=e58]:
+                - link "Impressum" [ref=e59] [cursor=pointer]:
+                  - /url: /tn/impressum
+        - paragraph [ref=e62]: © Copyright ASVZ. Alle Rechte vorbehalten.

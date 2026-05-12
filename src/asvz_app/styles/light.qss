@@ -1,0 +1,96 @@
+/* ============================================================
+   File:        src/asvz_app/styles/light.qss
+   Version:     0.2.0
+   Description: Light theme with modern flat design.
+   Author:      Nacherman
+   ============================================================ */
+
+:root {
+    --color-bg-primary: #f7f7f9;
+    --color-bg-secondary: #ffffff;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #666666;
+    --color-border: #d9d9d9;
+    --color-status-signed-up: #2da44e;
+    --color-status-scheduled: #1f6feb;
+    --color-status-failed: #cf222e;
+    --color-status-cancelled: #8b949e;
+    --color-status-full: #d4a72c;
+    --color-status-pending: #6e7681;
+}
+
+QMainWindow {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+}
+
+QWidget {
+    background-color: transparent;
+    color: var(--color-text-primary);
+}
+
+QLabel {
+    color: var(--color-text-primary);
+}
+
+QLineEdit, QPlainTextEdit {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 6px;
+}
+
+QLineEdit:focus, QPlainTextEdit:focus {
+    border: 2px solid #1f6feb;
+}
+
+QListWidget {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+QListWidget::item {
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+QListWidget::item:hover {
+    background-color: #f0f0f0;
+}
+
+QListWidget::item:selected {
+    background-color: #e3f2fd;
+}
+
+LectureCard[status="signed_up"] {
+    background-color: rgba(45, 164, 78, 0.08);
+    border-left: 3px solid var(--color-status-signed-up);
+}
+
+LectureCard[status="scheduled"] {
+    background-color: rgba(31, 111, 235, 0.08);
+    border-left: 3px solid var(--color-status-scheduled);
+}
+
+LectureCard[status="failed"] {
+    background-color: rgba(207, 34, 46, 0.08);
+    border-left: 3px solid var(--color-status-failed);
+}
+
+LectureCard[status="cancelled"] {
+    background-color: rgba(139, 148, 158, 0.08);
+    border-left: 3px solid var(--color-status-cancelled);
+}
+
+LectureCard[status="full"] {
+    background-color: rgba(212, 167, 44, 0.08);
+    border-left: 3px solid var(--color-status-full);
+}
+
+LectureCard[status="pending"] {
+    background-color: rgba(110, 118, 129, 0.08);
+    border-left: 3px solid var(--color-status-pending);
+}

@@ -1,0 +1,122 @@
+// ============================================================
+// File:        03_package_structure.dot
+// Description: Three-column module map. Both top-level callers
+//              (asvz_app, asvz_server) are placed on the outside,
+//              the asvz_core engine in the middle. Cross-package
+//              edges stay short and never cross another cluster.
+// Author:      Nils Achermann
+// ============================================================
+digraph PackageStructure {
+    rankdir = TB;
+    bgcolor = "white";
+    pad      = "0.4";
+    nodesep  = "0.28";
+    ranksep  = "0.7";
+    splines  = "spline";
+    compound = true;
+    newrank  = true;
+
+    graph [fontname="Helvetica", fontsize=12];
+    node  [fontname="Helvetica", fontsize=10, shape=box,
+           style="rounded,filled", fillcolor="white", color="#0F172A",
+           penwidth=1.2, margin="0.16,0.08"];
+    edge  [fontname="Helvetica", fontsize=9, color="#64748B",
+           fontcolor="#475569", penwidth=1.1, arrowsize=0.78];
+
+    labelloc = "t";
+    label    = <<B>asvz_app / asvz_core / asvz_server — module structure</B><BR/><FONT POINT-SIZE="10" COLOR="#475569">asvz_core has zero Qt imports. The desktop and the server both call it.</FONT>>;
+    fontsize = 14;
+
+    // ─── Top row, left: asvz_app (desktop) ─────────────────
+    subgraph cluster_app {
+        label    = <<B>asvz_app</B><BR/><FONT POINT-SIZE="9">PyQt6 desktop (Windows)</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#EFF6FF";
+        color    = "#3B82F6";
+        fontcolor = "#1E3A8A";
+        margin = 12;
+
+        ap_main    [label="main.py\nmode picker", fillcolor="#FFFFFF", color="#1D4ED8"];
+        ap_window  [label="MainWindow\n(FluentWindow)", fillcolor="#FFFFFF", color="#1D4ED8"];
+        ap_tabs    [label="tabs/\nDashboard · Lectures\nSports · Add Lecture · Settings",
+                    fillcolor="#FFFFFF", color="#1D4ED8"];
+        ap_ctrl    [label=<<B>AppController</B><BR/><FONT POINT-SIZE="9">all-in-one</FONT>>,
+                    fillcolor="#FFFFFF", color="#1D4ED8"];
+        ap_remote  [label=<<B>RemoteController</B><BR/><FONT POINT-SIZE="9">interface mode</FONT>>,
+                    fillcolor="#FFFFFF", color="#1D4ED8"];
+
+        ap_main -> ap_window -> ap_tabs;
+        ap_tabs -> ap_ctrl;
+        ap_tabs -> ap_remote;
+    }
+
+    // ─── Top row, right: asvz_server (Flask) ───────────────
+    subgraph cluster_server {
+        label    = <<B>asvz_server</B><BR/><FONT POINT-SIZE="9">Flask daemon (Linux)</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#ECFDF5";
+        color    = "#10B981";
+        fontcolor = "#065F46";
+        margin = 12;
+
+        sv_cli    [label="cli.py\ninstall · serve\nrotate-key",
+                   fillcolor="#FFFFFF", color="#047857"];
+        sv_app    [label="app.py\nFlask factory + ProxyFix",
+                   fillcolor="#FFFFFF", color="#047857"];
+        sv_routes [label=<<B>routes/</B><BR/>me · lessons · subs<BR/>join · admin>,
+                   fillcolor="#FFFFFF", color="#047857"];
+        sv_wire   [label="scheduler_wiring\nT0 → SAML → POST",
+                   fillcolor="#FFFFFF", color="#047857"];
+        sv_enc    [label="encryption\nFernet at rest",
+                   fillcolor="#FFFFFF", color="#047857"];
+
+        sv_cli    -> sv_app;
+        sv_app    -> sv_routes;
+        sv_app    -> sv_wire;
+        sv_routes -> sv_enc [style=dashed];
+    }
+
+    // ─── Bottom row: asvz_core (engine) ───────────────────
+    subgraph cluster_core {
+        label    = <<B>asvz_core</B><BR/><FONT POINT-SIZE="9">pure-Python engine (no Qt, no Flask)</FONT>>;
+        style    = "rounded,filled";
+        fillcolor = "#F5F3FF";
+        color    = "#8B5CF6";
+        fontcolor = "#4C1D95";
+        margin = 12;
+
+        node [fillcolor="#FFFFFF", color="#6D28D9"];
+
+        co_auth    [label="auth/\nSAML · IdP resolver\ntoken store"];
+        co_api     [label="api/\nLessonsClient\nEnrollmentClient"];
+        co_sched   [label="scheduler/\nSignupScheduler\nSignupRunner · clock"];
+        co_svc     [label=<<B>services/</B><BR/>signup · subscription · sync>];
+        co_match   [label="matching/\nLessonFilter\ntimeframe"];
+        co_store   [label="storage/\nSQLite repos\n(lessons · subs · attempts)"];
+
+        // Engine wiring (kept internal)
+        co_svc   -> co_api    [label=" calls "];
+        co_svc   -> co_store  [label=" persists "];
+        co_sched -> co_api    [label=" fires "];
+        co_sched -> co_store  [label=" attempts "];
+        co_match -> co_store  [style=dashed];
+        co_api   -> co_auth   [style=dashed, label=" bearer "];
+    }
+
+    // ─── Cross-package edges ──────────────────────────────
+    edge [penwidth=1.4];
+
+    // Desktop ↔ Server (direct, top row — no engine in between)
+    ap_remote -> sv_routes [label=" HTTPS bearer ",
+                            color="#0EA5E9", fontcolor="#0EA5E9", penwidth=1.6,
+                            constraint=false];
+
+    // Desktop → engine
+    ap_ctrl   -> co_svc   [label=" drives ", color="#1D4ED8", fontcolor="#1D4ED8"];
+    ap_ctrl   -> co_sched [color="#1D4ED8"];
+
+    // Server → engine
+    sv_routes -> co_svc   [label=" calls ",   color="#047857", fontcolor="#047857"];
+    sv_wire   -> co_sched [color="#047857"];
+    sv_wire   -> co_auth  [color="#047857"];
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=ASVZ_SIGN_IN server
+After=network.target
+
+[Service]
+User=asvz
+Group=asvz
+EnvironmentFile=/etc/asvz_server/server.env
+ExecStart=/opt/asvz_server/venv/bin/python -m asvz_server serve
+Restart=on-failure
+RestartSec=3
+
+# Hardening (note: MemoryDenyWriteExecute=yes is INTENTIONALLY OMITTED;
+# Chromium's V8 needs W+X memory for JIT and would crash under that constraint.)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/asvz_server /var/log/asvz_server
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

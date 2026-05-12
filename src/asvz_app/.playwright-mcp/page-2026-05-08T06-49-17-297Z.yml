@@ -1,0 +1,118 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e5] [cursor=pointer]:
+        - /url: https://asvz.ch
+        - img [ref=e6]
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Online-Schalter" [ref=e10] [cursor=pointer]:
+            - /url: https://schalter.asvz.ch
+  - generic [ref=e11]:
+    - generic [ref=e13]:
+      - img [ref=e15]
+      - heading "Online-Schalter" [level=1] [ref=e17]
+    - generic [ref=e21]:
+      - paragraph [ref=e22]: Melde dich bequem von unterwegs oder von zu Hause aus für Kurse und Lager an – einfach und unkompliziert über unseren Online-Schalter.
+      - paragraph [ref=e23]:
+        - text: Noch keine ASVZ-Membership gelöst? Du kannst diese einfach und bequem über den Online-Schalter lösen oder verlängern. Eine Übersicht der Kategorien und Kosten findest du
+        - link "hier" [ref=e24] [cursor=pointer]:
+          - /url: http://asvz.ch/teilnahmeberechtigung
+        - text: .
+        - text: Dir ist nicht klar, wie du dich im ASVZ Online-Schalter einloggen sollst? Wähle unten deine Rolle und deine Teilnahmeberechtigung und das auf dich zutreffende Login-Fenster wird dir dargestellt.
+      - link "Rolle" [ref=e26] [cursor=pointer]:
+        - /url: "#"
+        - text: Rolle
+      - link "ASVZ-Teilnahmeberechtigung" [ref=e29] [cursor=pointer]:
+        - /url: "#"
+        - text: ASVZ-Teilnahmeberechtigung
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34] [cursor=pointer]:
+          - strong [ref=e35]: SWITCH AAI
+          - img [ref=e36]
+          - button "" [expanded] [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e39]: Für Studierende und Mitarbeitende der Zürcher Hochschulen (ETHZ, UZH, PHZH, ZHAW, ZHdK) sowie Studierende von Schweizer Universitäten.
+          - generic [ref=e41]:
+            - paragraph [ref=e44]:
+              - button "Login SwitchAai" [ref=e45] [cursor=pointer]
+            - generic [ref=e46]:
+              - img [ref=e48]
+              - img [ref=e50]
+              - img [ref=e52]
+            - generic [ref=e53]:
+              - img [ref=e55]
+              - img [ref=e57]
+      - generic [ref=e59]:
+        - generic [ref=e60] [cursor=pointer]:
+          - strong [ref=e61]: ASVZ-ID
+          - button "" [expanded] [ref=e62]
+        - generic [ref=e63]:
+          - generic [ref=e64]: Für Alumni, Maturanden, Mitarbeitende USZ, Studierende von Fachhochschulen (ausser PHZH, ZHAW, ZHdK) sowie die weiteren Kategorien.
+          - generic [ref=e66]:
+            - paragraph [ref=e67]:
+              - strong [ref=e69]: Registrieren
+            - link "Neu registrieren" [ref=e71] [cursor=pointer]:
+              - /url: /Account/Register?returnurl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dc771d728-8a99-4687-a2b9-df431d540fa9%26redirect_uri%3Dhttps%253A%252F%252Fidp.asvz.ch%252Fidps%252Fcallback%26response_type%3Dcode%26scope%3Dopenid%2520profile%26state%3D371996103920356630%26cache_id%3D9bd57080-86cf-43fa-a5be-a7f434d0db01
+            - paragraph [ref=e72]:
+              - strong [ref=e74]: LOGIN
+            - generic [ref=e75]:
+              - generic [ref=e76]:
+                - textbox "ASVZ-ID" [ref=e77]
+                - button "" [ref=e79] [cursor=pointer]:
+                  - generic [ref=e80]: 
+              - textbox "Passwort" [ref=e82]
+              - generic [ref=e83]:
+                - button "Login" [ref=e84] [cursor=pointer]
+                - link "Passwort vergessen" [ref=e85] [cursor=pointer]:
+                  - /url: /Account/ForgotPassword
+  - contentinfo [ref=e86]:
+    - complementary [ref=e87]:
+      - generic [ref=e88]:
+        - heading "ASVZ-Sponsoren" [level=2] [ref=e89]
+        - generic [ref=e90]:
+          - link [ref=e92] [cursor=pointer]:
+            - /url: https://www.craftsportswear.ch
+            - generic "Craft" [ref=e94]
+          - link [ref=e97] [cursor=pointer]:
+            - /url: https://www.zkb.ch
+            - generic "Zürcher Kantonalbank" [ref=e99]
+    - complementary [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103]:
+          - generic [ref=e105]:
+            - text: Akademischer Sportverband Zürich
+            - text: ETH Zürich
+            - text: 8092 Zürich
+            - link "+41 44 632 42 10" [ref=e107] [cursor=pointer]:
+              - /url: tel:+41 44 632 42 10
+            - link "info@asvz.ch" [ref=e109] [cursor=pointer]:
+              - /url: mailto:info@asvz.ch
+          - generic [ref=e111]:
+            - heading "Quicklinks" [level=5] [ref=e112]
+            - list [ref=e113]:
+              - listitem [ref=e114]:
+                - 'link "Member`s Manual" [ref=e115] [cursor=pointer]':
+                  - /url: https://asvz.ch/59666-willkommen-im-asvz
+              - listitem [ref=e116]:
+                - link "Merchandise" [ref=e117] [cursor=pointer]:
+                  - /url: https://asvz.dfshop.com/produkte/
+              - listitem [ref=e118]:
+                - link "Teilnahmeberechtigungen" [ref=e119] [cursor=pointer]:
+                  - /url: https://asvz.ch/59443-teilnahmeberechtigung
+                  - text: Teilnahme
+                  - text: berechtigungen
+          - generic [ref=e121]:
+            - heading "Information" [level=5] [ref=e122]
+            - list [ref=e123]:
+              - listitem [ref=e124]:
+                - link "AVB" [ref=e125] [cursor=pointer]:
+                  - /url: http://asvz.ch/avb
+              - listitem [ref=e126]:
+                - link "FAQ" [ref=e127] [cursor=pointer]:
+                  - /url: https://schalter.asvz.ch/tn/faq
+              - listitem [ref=e128]:
+                - link "Impressum" [ref=e129] [cursor=pointer]:
+                  - /url: https://schalter.asvz.ch/tn/impressum
+        - paragraph [ref=e132]: © Copyright ASVZ. Alle Rechte vorbehalten.

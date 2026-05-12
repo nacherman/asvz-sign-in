@@ -1,0 +1,71 @@
+# ============================================================
+# File:        pyproject.toml
+# Version:     0.1.2
+# Description: Build, runtime, and dev tooling configuration.
+# Author:      Nils Achermann
+# ============================================================
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asvz_sign_in"
+version = "0.1.2"
+description = "Windows desktop assistant for ASVZ sport lesson sign-in."
+authors = [{ name = "Nils Achermann" }]
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+    "PyQt6>=6.6",
+    "PyQt6-Fluent-Widgets>=1.5",
+    "qasync>=0.27",
+    "requests>=2.31",
+    "selenium>=4.18",
+    "webdriver-manager>=4.0",
+    "keyring>=24.0",
+    "ntplib>=0.4",
+    "python-dateutil>=2.9",
+    "Flask>=3.0",
+    "cryptography>=42.0",
+    "tzdata>=2024.1",
+    "waitress>=3.0",
+    "flask-limiter>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+    "pyright>=1.1",
+    "pytest>=8.0",
+    "pytest-qt>=4.4",
+    "pytest-cov>=5.0",
+    "pyinstaller>=6.6",
+]
+
+[project.scripts]
+asvz-sign-in = "asvz_app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RET", "PL"]
+ignore = ["PLR0913"]  # too-many-arguments — fine for dataclass-heavy code
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004", "S101"]
+
+[tool.pyright]
+include = ["src"]
+exclude = ["**/__pycache__"]
+typeCheckingMode = "basic"
+pythonVersion = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=src --cov-report=term-missing"

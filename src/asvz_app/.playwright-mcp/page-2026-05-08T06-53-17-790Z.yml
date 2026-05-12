@@ -1,0 +1,49 @@
+- generic [ref=e4]:
+  - banner [ref=e6]:
+    - img "ASVZ Logo" [ref=e7]
+  - main [ref=e8]
+  - generic [ref=e12]:
+    - complementary [ref=e14]:
+      - generic [ref=e15]:
+        - heading "ASVZ-Sponsoren" [level=2] [ref=e16]
+        - generic [ref=e17]:
+          - link "Craft Sportswear" [ref=e19] [cursor=pointer]:
+            - /url: https://www.craftsportswear.ch
+          - link "Zürcher Kantonalbank" [ref=e23] [cursor=pointer]:
+            - /url: https://www.zkb.ch
+    - contentinfo [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - generic [ref=e30]:
+            - text: Akademischer Sportverband Zürich
+            - text: ETH Zürich
+            - text: 8092 Zürich
+            - link "+41 44 632 42 10" [ref=e31] [cursor=pointer]:
+              - /url: tel:+41446324210
+            - link "info@asvz.ch" [ref=e32] [cursor=pointer]:
+              - /url: mailto:info@asvz.ch
+          - generic [ref=e33]:
+            - heading "Quicklinks" [level=5] [ref=e34]
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - link "Member's Manual" [ref=e37] [cursor=pointer]:
+                  - /url: https://asvz.ch/59666-willkommen-im-asvz
+              - listitem [ref=e38]:
+                - link "Merchandise" [ref=e39] [cursor=pointer]:
+                  - /url: https://asvz.dfshop.com/produkte/
+              - listitem [ref=e40]:
+                - link "Teilnahmeberechtigungen" [ref=e41] [cursor=pointer]:
+                  - /url: https://asvz.ch/59443-teilnahmeberechtigung
+          - generic [ref=e42]:
+            - heading "Information" [level=5] [ref=e43]
+            - list [ref=e44]:
+              - listitem [ref=e45]:
+                - link "AVB" [ref=e46] [cursor=pointer]:
+                  - /url: https://asvz.ch/avb
+              - listitem [ref=e47]:
+                - link "FAQ" [ref=e48] [cursor=pointer]:
+                  - /url: /faq
+              - listitem [ref=e49]:
+                - link "Impressum" [ref=e50] [cursor=pointer]:
+                  - /url: /impressum
+        - paragraph [ref=e52]: © Copyright ASVZ. Alle Rechte vorbehalten.

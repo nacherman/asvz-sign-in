@@ -1,0 +1,159 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://asvz.ch
+        - img [ref=e7]
+      - button "Toggle navigation" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: 
+      - text:  
+  - generic [ref=e64]:
+    - 'heading "Burner Games: Training" [level=1] [ref=e66]'
+    - generic [ref=e67]:
+      - generic [ref=e69]:
+        - generic [ref=e70]: Lektion
+        - generic [ref=e71]: Einschreibung vorbei
+        - generic [ref=e72]: Ausgebucht
+      - button " Login" [ref=e75] [cursor=pointer]:
+        - generic [ref=e76]: 
+        - text: Login
+      - generic [ref=e77]: Die Anmeldefrist ist vorbei.
+    - list [ref=e78]:
+      - generic [ref=e79] [cursor=pointer]: Angebot
+      - generic [ref=e80] [cursor=pointer]:
+        - img [ref=e81]
+        - text: TL-Tool
+    - generic [ref=e84]:
+      - generic [ref=e86]:
+        - generic [ref=e87]: Lektion
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - term [ref=e91]: Nummer
+            - definition [ref=e92]: 2026-L-731850
+          - generic [ref=e93]:
+            - term [ref=e94]: Sportart
+            - definition [ref=e95]:
+              - link "Burner Games" [ref=e96] [cursor=pointer]:
+                - /url: https://asvz.ch/burnergames
+          - generic [ref=e97]:
+            - term [ref=e98]: Titel
+            - definition [ref=e99]: Training
+          - generic [ref=e100]:
+            - term [ref=e101]: Datum/Zeit
+            - definition [ref=e102]: Mi, 29.04.2026 18:15 - 19:45
+          - generic [ref=e103]:
+            - term [ref=e104]: Anlage
+            - definition [ref=e105]:
+              - link "Sport Center Gloriarank" [ref=e107] [cursor=pointer]:
+                - /url: https://asvz.ch/anlage/490960-sport-center-gloriarank
+          - generic [ref=e108]:
+            - term [ref=e109]: Raum
+            - definition [ref=e110]: Sporthalle
+          - generic [ref=e111]:
+            - term [ref=e112]: Ort
+            - definition [ref=e113]: Sport Center Gloriarank
+          - generic [ref=e114]:
+            - term [ref=e115]: Treffpunkt
+            - definition [ref=e116]: Sporthalle
+          - generic [ref=e117]:
+            - term [ref=e118]: Freie Plätze
+            - definition [ref=e119]:
+              - generic [ref=e120]: "0"
+          - generic [ref=e121]:
+            - term [ref=e122]: Niveau
+            - definition [ref=e123]: Einsteiger
+          - generic [ref=e124]:
+            - term [ref=e125]: Unterrichtssprache
+            - definition [ref=e126]: Deutsch
+          - generic [ref=e127]:
+            - term [ref=e128]: Trainingsleitende
+            - definition [ref=e130]: Luca Sichi
+          - generic [ref=e131]:
+            - term [ref=e132]: Einschreibezeitraum
+            - definition [ref=e133]: Di, 28.04.2026 18:15 - Mi, 29.04.2026 18:15
+          - generic [ref=e134]:
+            - term [ref=e135]: Abmeldefrist
+            - definition [ref=e136]: 29.04.2026 16:15
+          - generic [ref=e137]:
+            - term [ref=e138]: Versicherung
+            - definition [ref=e139]: Die Versicherung ist Sache der Teilnehmenden.
+      - generic [ref=e141]:
+        - generic [ref=e142]: Details
+        - generic [ref=e146]:
+          - heading "Inhalt/Programm" [level=1] [ref=e147]
+          - paragraph [ref=e148]: Diese Lektion richtet sich an Personen, welche die "Burner Games" auf gemütliche Art und Weise kennen lernen wollen. Die Intensität und Spielfreude ist hoch, aber die Bälle werden nicht scharf geworfen. Die Trainingsleitenden passen die Regeln bewusst an und Werfen, Fangen und Ausweichen werden geübt.
+          - heading "Voraussetzungen" [level=1] [ref=e149]
+          - paragraph [ref=e150]: Keine, Freude an lustigen, einfachen Spielen.
+          - heading "Mitbringen" [level=1] [ref=e151]
+          - list [ref=e152]:
+            - listitem [ref=e153]: Um Verletzungen vorzubeugen, empfehlen wir allen Brillenträgern das Tragen von Kontaktlinsen oder ohne Brille an den Lektionen teilzunehmen.
+            - listitem [ref=e154]: Hallenturnschuhe und Sportbekleidung.
+        - generic [ref=e158]:
+          - heading "Übergreifendes zum ASVZ-Sportbetrieb" [level=1] [ref=e159]
+          - heading "Hausordnung und Fairplay" [level=2] [ref=e160]
+          - paragraph [ref=e161]: "Der ASVZ mit seinen 71'000 aktiven Membern funktioniert nur, wenn Fairplay-Grundsätze mitgetragen und Spielregeln eingehalten werden. Nachfolgendes Verhalten hat erst eine Erinnerung, dann eine Verwarnung und beim dritten Mal eine konsequente Sperrung von acht Tagen für den gesamten ASVZ-Sportbetrieb zur Folge:"
+          - paragraph [ref=e162]:
+            - text: • Ohne gültige Einschreibung am geleiteten Sportbetrieb teilnehmen
+            - text: • Einschreiben und nicht im entsprechenden Angebot erscheinen
+          - paragraph [ref=e163]:
+            - text: Die komplette Hausordnung sowie alle Fairplay-Grundsätze und Spielregeln finden sich hier
+            - link "hier" [ref=e164] [cursor=pointer]:
+              - /url: https://asvz.ch/59414-hausordnung-und-fairplay
+            - text: (
+            - link "English" [ref=e165] [cursor=pointer]:
+              - /url: https://asvz.ch/en/node/531289
+            - text: ).
+          - heading "Member’s Manual zum ASVZ" [level=2] [ref=e166]
+          - paragraph [ref=e167]:
+            - link "Hier" [ref=e168] [cursor=pointer]:
+              - /url: https://asvz.ch/59666-willkommen-im-asvz
+            - text: werden die grundlegenden Informationen zum Sportbetrieb und zum Sporttreiben im ASVZ gegeben, wie bspw. Informationen zum Einschreiben und Anmelden.
+  - contentinfo [ref=e17]:
+    - complementary [ref=e19]:
+      - generic [ref=e20]:
+        - heading "ASVZ-Sponsoren" [level=2] [ref=e21]
+        - generic [ref=e22]:
+          - link [ref=e24] [cursor=pointer]:
+            - /url: https://www.craftsportswear.ch
+            - generic "Craft" [ref=e25]
+          - link [ref=e28] [cursor=pointer]:
+            - /url: https://www.zkb.ch
+            - generic "Zürcher Kantonalbank" [ref=e29]
+    - complementary [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e35]:
+            - text: Akademischer Sportverband Zürich
+            - text: ETH Zürich
+            - text: 8092 Zürich
+            - link "+41 44 632 42 10" [ref=e37] [cursor=pointer]:
+              - /url: tel:+41 44 632 42 10
+            - link "info@asvz.ch" [ref=e39] [cursor=pointer]:
+              - /url: mailto:info@asvz.ch
+          - generic [ref=e41]:
+            - heading "Quicklinks" [level=5] [ref=e42]
+            - list [ref=e43]:
+              - listitem [ref=e44]:
+                - 'link "Member`s Manual" [ref=e45] [cursor=pointer]':
+                  - /url: https://asvz.ch/59666-willkommen-im-asvz
+              - listitem [ref=e46]:
+                - link "Merchandise" [ref=e47] [cursor=pointer]:
+                  - /url: https://asvz.dfshop.com/produkte/
+              - listitem [ref=e48]:
+                - link "Teilnahmeberechtigungen" [ref=e49] [cursor=pointer]:
+                  - /url: https://asvz.ch/59443-teilnahmeberechtigung
+                  - text: Teilnahme
+                  - text: berechtigungen
+          - generic [ref=e51]:
+            - heading "Information" [level=5] [ref=e52]
+            - list [ref=e53]:
+              - listitem [ref=e54]:
+                - link "AVB" [ref=e55] [cursor=pointer]:
+                  - /url: https://asvz.ch/avb
+              - listitem [ref=e56]:
+                - link "FAQ" [ref=e57] [cursor=pointer]:
+                  - /url: /tn/faq
+              - listitem [ref=e58]:
+                - link "Impressum" [ref=e59] [cursor=pointer]:
+                  - /url: /tn/impressum
+        - paragraph [ref=e62]: © Copyright ASVZ. Alle Rechte vorbehalten.
